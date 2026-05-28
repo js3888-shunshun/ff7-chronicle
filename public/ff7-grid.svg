@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1a3a"/>
+      <stop offset="100%" stop-color="#03060e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="rgba(93,142,255,0.1)" stroke-width="1">
+    <path d="M 0 0 L 800 0"/>
+    <path d="M 0 50 L 800 50"/>
+    <path d="M 0 100 L 800 100"/>
+    <path d="M 0 150 L 800 150"/>
+    <path d="M 0 200 L 800 200"/>
+    <path d="M 0 250 L 800 250"/>
+    <path d="M 0 300 L 800 300"/>
+    <path d="M 0 350 L 800 350"/>
+    <path d="M 0 400 L 800 400"/>
+    <path d="M 0 450 L 800 450"/>
+    <path d="M 0 500 L 800 500"/>
+    <path d="M 0 550 L 800 550"/>
+    <path d="M 0 600 L 800 600"/>
+    <path d="M 0 0 L 0 600"/>
+    <path d="M 100 0 L 100 600"/>
+    <path d="M 200 0 L 200 600"/>
+    <path d="M 300 0 L 300 600"/>
+    <path d="M 400 0 L 400 600"/>
+    <path d="M 500 0 L 500 600"/>
+    <path d="M 600 0 L 600 600"/>
+    <path d="M 700 0 L 700 600"/>
+    <path d="M 800 0 L 800 600"/>
+  </g>
+  <text x="24" y="44" font-family="'Share Tech Mono', monospace" font-size="18" fill="#7fb7ff" opacity="0.7">FINAL FANTASY 7 STYLE INTERACTIVE</text>
+  <g fill="none" stroke="#6bb2ff" stroke-width="2" opacity="0.35">
+    <rect x="560" y="380" width="196" height="138" rx="10"/>
+    <path d="M 560 420 L 756 420"/>
+    <circle cx="620" cy="460" r="8"/>
+    <circle cx="660" cy="460" r="8"/>
+    <circle cx="700" cy="460" r="8"/>
+  </g>
+</svg>

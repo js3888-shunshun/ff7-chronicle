@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FF7 Chronicle
 
-## Getting Started
+An interactive text adventure set in the Final Fantasy VII universe. Play through an original story featuring Cloud, Tifa, Aerith, Zack, Barrett, and Sephiroth — with branching choices, a living group chat, and AI-driven storytelling powered by Claude.
 
-First, run the development server:
+---
+
+## Features
+
+### Story Mode
+- **9-act narrative arc** with a climactic finale generated for your specific choices
+- **Typewriter text effect** for immersive scene-by-scene delivery
+- **Branching choices** — your decisions shape relationships, tone, and endings
+- **5 opening variants** including canon scenarios (Midgar reactor, moonlit ruins with Sephiroth, and more)
+- **Canon relationships** enforced in the background (Cloud ↔ Tifa, Zack ↔ Aerith, etc.)
+
+### Group Chat
+- **Real-time multi-character chat** with Cloud, Tifa, Aerith, Zack, Barrett, and Sephiroth
+- **5 relationship options** per character: Stranger · Friend · Partner · Lover · Enemy
+- **Structured memory system** — the AI remembers past conversations and key events
+- **Random event trigger** (🎲) to kick off unexpected scenes
+- Auto-summarizes memory every 6 meaningful exchanges
+
+### Story Review (Post-Ending)
+- **AI-generated novel** — turns your playthrough into readable prose
+- **Character profile & dimensions** — MBTI-like analysis, alignment, risk tolerance, relationship style
+- **Choice log with impact analysis** — see how each decision mattered
+- **3 tabs**: Novel · Choices · Dimensions
+
+### Bilingual
+- Full support for **Chinese (Simplified)** and **English** — switch at any time on the start screen
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Web frontend | Next.js 16 (App Router) |
+| Styling | Tailwind CSS v4 |
+| AI backend | Anthropic Claude (`claude-sonnet-4-5`) via `@anthropic-ai/sdk` |
+| API route | `POST /api/chat` — accepts `{ systemPrompt, messages }`, returns `{ content }` |
+| Mobile client | Expo / React Native (separate repo) |
+
+---
+
+## Project Structure
+
+```
+ff7-chronicle/
+├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.js        # Claude API endpoint
+│   ├── page.js                 # Main game UI (story + group chat)
+│   ├── layout.js
+│   └── globals.css
+├── public/
+│   └── portraits/              # Character portrait images
+│       ├── cloud.jpg
+│       ├── tifa.jpg
+│       ├── aerith.jpg
+│       ├── zack.jpg
+│       ├── barrett.jpg
+│       └── sephiroth.jpg
+├── package.json
+└── next.config.mjs
+```
+
+---
+
+## Getting Started (Local Development)
+
+### 1. Prerequisites
+- Node.js 18+
+- An [Anthropic API key](https://console.anthropic.com/)
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up environment variables
+
+Create a `.env.local` file in the project root:
+
+```
+ANTHROPIC_API_KEY=sk-ant-...your-key-here...
+```
+
+> **Important:** Never commit this file. It is already excluded by `.gitignore`.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel (Recommended)
 
-## Learn More
+Deploying to Vercel lets the mobile app connect to the backend **without your computer needing to be on**.
 
-To learn more about Next.js, take a look at the following resources:
+### Step 1 — Push this repo to GitHub
+If you haven't already, push this project to your GitHub account.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Step 2 — Import to Vercel
+1. Go to [vercel.com](https://vercel.com) and sign in (free tier is sufficient)
+2. Click **Add New → Project**
+3. Select this GitHub repository
+4. Click **Deploy** (Vercel auto-detects Next.js — no build settings needed)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Step 3 — Add the API key as an environment variable
+In your Vercel project dashboard:
+1. Go to **Settings → Environment Variables**
+2. Add:
+   - **Name:** `ANTHROPIC_API_KEY`
+   - **Value:** `sk-ant-...your-key...`
+   - **Environment:** Production, Preview, Development (check all three)
+3. Click **Save**, then **Redeploy**
 
-## Deploy on Vercel
+### Step 4 — Update the mobile app
+Once deployed, you'll get a URL like `https://ff7-chronicle.vercel.app`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In the mobile app's `.env` file:
+```
+EXPO_PUBLIC_API_BASE_URL=https://ff7-chronicle.vercel.app
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## API Reference
+
+### `POST /api/chat`
+
+The single endpoint used by both the web and mobile clients.
+
+**Request body:**
+```json
+{
+  "systemPrompt": "You are playing Cloud Strife...",
+  "messages": [
+    { "role": "user", "content": "What should we do next?" }
+  ]
+}
+```
+
+**Response:**
+```json
+{
+  "content": "Cloud adjusts his sword and looks toward the reactor..."
+}
+```
+
+**Error response:**
+```json
+{
+  "error": "description of what went wrong"
+}
+```
+
+---
+
+## Mobile App
+
+The companion mobile app (Expo / React Native) connects to this backend.
+
+- Repo: [ff7-chronicle-mobile](https://github.com/js3888-shunshun/ff7-chronicle-mobile)
+- Requires Expo Go (iOS / Android) for development
+- Set `EXPO_PUBLIC_API_BASE_URL` to your Vercel deployment URL
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `ANTHROPIC_API_KEY` | Yes | Your Anthropic API key from [console.anthropic.com](https://console.anthropic.com/) |
+
+---
+
+## License
+
+Personal project. All Final Fantasy VII characters and lore belong to Square Enix. This project is non-commercial fan work.

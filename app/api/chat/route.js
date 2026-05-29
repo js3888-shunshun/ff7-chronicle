@@ -8,7 +8,7 @@ export async function POST(request) {
 
     const response = await client.messages.create({
       model: 'claude-sonnet-4-5',
-      max_tokens: 1000,
+      max_tokens: 2000,
       system: systemPrompt,
       messages: messages,
     });
